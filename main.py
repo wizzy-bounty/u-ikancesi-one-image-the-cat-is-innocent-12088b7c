@@ -13,7 +13,8 @@ import struct
 import zlib
 
 SS = 2            # supersample factor
-W = 1024 * SS     # render size; final image is 1024x1024
+FINAL_SIZE = 1024  # final image is 1024x1024
+W = FINAL_SIZE * SS  # render size
 
 
 class Canvas:
@@ -328,7 +329,7 @@ def downscale(c):
     return out
 
 
-def write_png(path, rgb, size=1024):
+def write_png(path, rgb, size=FINAL_SIZE):
     raw = bytearray()
     stride = size * 3
     for y in range(size):
